@@ -1,0 +1,112 @@
+﻿<Window x:Class="GestorProductosWPF.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:GestorProductosWPF"
+        mc:Ignorable="d"
+        Title="MainWindow" Height="450" Width="800">
+    <Grid>
+        <Border BorderBrush="Black" BorderThickness="1">
+            <TabControl>
+                <TabItem x:Name="Inventario" Header="Inventario">
+                    <TabItem.Background>
+                        <LinearGradientBrush EndPoint="0,1">
+                            <GradientStop Color="#F5F7FA"/>
+                            <GradientStop Color="#FF3C63DA" Offset="1"/>
+                        </LinearGradientBrush>
+                    </TabItem.Background>
+                    <Grid Background="#FF164180">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="3*"/>
+                            <ColumnDefinition Width="6*"/>
+                            <ColumnDefinition Width="25*"/>
+                            <ColumnDefinition Width="6*"/>
+                            <ColumnDefinition Width="17*"/>
+                            <ColumnDefinition Width="47*"/>
+                            <ColumnDefinition Width="81*"/>
+                            <ColumnDefinition Width="54*"/>
+                            <ColumnDefinition Width="553*"/>
+                        </Grid.ColumnDefinitions>
+                        <DataGrid x:Name="dataGridProductos" d:ItemsSource="{d:SampleData ItemCount=5}" Grid.ColumnSpan="9" Margin="-1,10,10,273"/>
+                        <Button x:Name="btnAgregar" Grid.Column="8" Content="Agregar" HorizontalAlignment="Left" Margin="317,219,0,0" VerticalAlignment="Top" Height="57" Width="100" Click="btnAgregar_Click" Background="#FF36CC02"/>
+                        <Button x:Name="btnEliminar" Grid.Column="6" Content="Eliminar" HorizontalAlignment="Left" Margin="10,219,0,0" VerticalAlignment="Top" Grid.ColumnSpan="2" Height="57" Width="100" Background="#FFF34C4C" RenderTransformOrigin="0.5,0.5" Click="btnEliminar_Click">
+                            <Button.RenderTransform>
+                                <TransformGroup>
+                                    <ScaleTransform/>
+                                    <SkewTransform AngleY="-0.498"/>
+                                    <RotateTransform/>
+                                    <TranslateTransform Y="-0.491"/>
+                                </TransformGroup>
+                            </Button.RenderTransform>
+                        </Button>
+                    </Grid>
+                </TabItem>
+
+                <TabItem x:Name="Ordenamiento" Header="Ordenamiento">
+                    <TabItem.Background>
+                        <LinearGradientBrush EndPoint="0.5,1" StartPoint="0.5,0">
+                            <GradientStop Color="Black" Offset="1"/>
+                            <GradientStop Color="#FF31DE2C" Offset="0.082"/>
+                            <GradientStop Color="#FF041504" Offset="1"/>
+                        </LinearGradientBrush>
+                    </TabItem.Background>
+                    <Grid Background="#FF0CAFAB">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="3*"/>
+                            <ColumnDefinition Width="6*"/>
+                            <ColumnDefinition Width="25*"/>
+                            <ColumnDefinition Width="6*"/>
+                            <ColumnDefinition Width="11*"/>
+                            <ColumnDefinition Width="195*"/>
+                            <ColumnDefinition Width="8*"/>
+                            <ColumnDefinition Width="36*"/>
+                            <ColumnDefinition Width="502*"/>
+                        </Grid.ColumnDefinitions>
+                        <ComboBox x:Name="comboCriterioOrden" Grid.Column="8" HorizontalAlignment="Left" Margin="141,42,0,0" VerticalAlignment="Top" Width="319"/>
+                        <Button x:Name="btnOrdenar" Grid.Column="8" Content="Ordenar" HorizontalAlignment="Left" Margin="350,100,0,0" VerticalAlignment="Top" Height="61" Width="110" Background="#FF81A91D" Click="btnOrdenar_Click"/>
+                        <ListView x:Name="ListViewOrdenados" d:ItemsSource="{d:SampleData ItemCount=5}" Grid.ColumnSpan="7" Margin="4,42,383,173" Grid.Column="2" SelectionChanged="ListView_SelectionChanged">
+                            <ListView.View>
+                                <GridView>
+                                    <GridViewColumn/>
+                                </GridView>
+                            </ListView.View>
+                        </ListView>
+                        <Canvas x:Name="canvasGrafico" Grid.Column="5" Grid.ColumnSpan="4">
+                            <Rectangle Height="120" Canvas.Left="487" Stroke="Black" Canvas.Top="255" Width="33" HorizontalAlignment="Left" VerticalAlignment="Center"/>
+                        </Canvas>
+                    </Grid>
+                </TabItem>
+                <TabItem x:Name="Busqueda" Header="Busqueda
+                         ">
+                    <TabItem.Background>
+                        <LinearGradientBrush EndPoint="0,1">
+                            <GradientStop Color="#FFF0F0F0"/>
+                            <GradientStop Color="#FFE41C1C" Offset="1"/>
+                        </LinearGradientBrush>
+                    </TabItem.Background>
+                    <Grid Background="#FF0A4E5F">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="85*"/>
+                            <ColumnDefinition Width="22*"/>
+                            <ColumnDefinition Width="28*"/>
+                            <ColumnDefinition Width="657*"/>
+                        </Grid.ColumnDefinitions>
+                        <ComboBox x:Name="comboTipoBusqueda" HorizontalAlignment="Left" Margin="143,23,0,0" VerticalAlignment="Top" Width="427" Height="30" Grid.Column="3"/>
+                        <TextBox x:Name="txtBusqueda" HorizontalAlignment="Left" Margin="143,69,0,0" TextWrapping="Wrap" Text="TextBox" VerticalAlignment="Top" Width="427" Height="27" Grid.Column="3"/>
+                        <Button x:Name="btnBuscar" Content="Buscar" HorizontalAlignment="Left" Margin="492,123,0,0" VerticalAlignment="Top" Height="42" Width="78" Grid.Column="3" Click="btnBuscar_Click"/>
+                        <TextBlock x:Name="txtResultadoBusqueda" HorizontalAlignment="Left" Margin="143,101,0,0" TextWrapping="Wrap" Text="TextBlock" VerticalAlignment="Top" Height="154" Width="229" Grid.Column="3"/>
+                        <ProgressBar x:Name="ProgressBar" HorizontalAlignment="Left" Height="16" Margin="143,362,0,0" VerticalAlignment="Top" Width="427" Grid.Column="3" ValueChanged="ProgressBar_ValueChanged"/>
+                        <Image Grid.ColumnSpan="4" HorizontalAlignment="Left" Height="192" Margin="41,82,0,0" VerticalAlignment="Top" Width="204" Source="/Screenshot_2026-05-22-10-39-56-616_com.instagram.android-edit.jpg"/>
+                        <Image Grid.Column="3" HorizontalAlignment="Left" Height="132" Margin="409,230,0,0" VerticalAlignment="Top" Width="285" Source="/anda haz algo.jpg"/>
+                    </Grid>
+                </TabItem>
+
+
+
+            </TabControl>
+        </Border>
+
+
+    </Grid>
+</Window>
